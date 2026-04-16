@@ -1,1 +1,68 @@
+git commitgit commit -m "CÓDIGO DO HTML"
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão de Tarefas | Profissional</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+  <main class="container">
+    <h1>Gestão de Tarefas</h1>
+
+    <div class="input-group">
+      <input type="text" id="tarefaInput" placeholder="O que precisa ser feito?" aria-label="Nova tarefa">
+      
+      <select id="prioridade" aria-label="Selecionar prioridade">
+        <option value="baixa">Prioridade: Baixa</option>
+        <option value="media">Prioridade: Média</option>
+        <option value="alta">Prioridade: Alta</option>
+      </select>
+
+      <button id="addBtn">Adicionar Tarefa</button>
+    </div>
+
+    <ul id="lista"></ul>
+  </main>
+
+  <script>
+    const input = document.getElementById("tarefaInput");
+    const btnAdd = document.getElementById("addBtn");
+    const lista = document.getElementById("lista");
+    const selectPrioridade = document.getElementById("prioridade");
+
+    btnAdd.addEventListener("click", adicionarTarefa);
+    
+    // Atalho: Enter para adicionar
+    input.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") adicionarTarefa();
+    });
+
+    function adicionarTarefa() {
+      const texto = input.value.trim();
+      const prioridade = selectPrioridade.value;
+
+      if (!texto) return;
+
+      const li = document.createElement("li");
+      li.className = prioridade;
+      li.innerHTML = `
+        <span class="task-text">${texto}</span>
+        <div class="actions">
+          <button class="btn-action" style="background:#e2e8f0" onclick="concluir(this)">✔</button>
+          <button class="btn-action" style="background:#fee2e2; color:#991b1b" onclick="remover(this)">✕</button>
+        </div>
+      `;
+
+      lista.appendChild(li);
+      input.value = "";
+      input.focus();
+    }
+
+    function concluir(btn) { btn.closest("li").classList.toggle("concluida"); }
+    function remover(btn) { btn.closest("li").remove(); }
+  </script>
+</body>
+</html>
